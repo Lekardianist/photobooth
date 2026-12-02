@@ -1,25 +1,25 @@
-# Ruang Foto
+# FlashFable
 
-Photobooth ini menyusun tiga foto ke dalam frame PNG, lalu mengunggah hasil PNG ke Supabase Storage dan menyimpan metadata-nya di tabel `photostrips`.
+FlashFable arranges three photos in a PNG frame, uploads the finished strip to Supabase Storage, and saves its metadata in the `photostrips` table.
 
-## Setup Supabase
+## Supabase setup
 
-1. Buat project Supabase, lalu buka **SQL Editor** dan jalankan isi `supabase-schema.sql`.
-2. Isi `url` dan `anonKey` di `supabase-config.js` menggunakan Project URL dan publishable/anon key dari pengaturan API project. Jangan pernah memakai `service_role` key di browser.
-3. Jalankan halaman melalui localhost agar browser dapat meminta izin kamera. Dari PowerShell di folder ini:
+1. Create a Supabase project, open the **SQL Editor**, and run the contents of `supabase-schema.sql`.
+2. Set `url` and `anonKey` in `supabase-config.js` to your project URL and publishable/anon key from the project's API settings. Never use a `service_role` key in browser code.
+3. Serve the page from localhost so the browser can request camera access. From PowerShell in this folder, run:
 
    ```powershell
    python -m http.server 8000
    ```
 
-   Buka `http://localhost:8000` dan izinkan akses kamera.
+   Open `http://localhost:8000` and allow camera access.
 
-Bucket `photostrips` bersifat private. Metadata dan file hanya bisa ditambahkan oleh aplikasi; halaman tidak memiliki izin membaca isi bucket atau daftar foto tersimpan.
+The `photostrips` bucket is private. The app can add metadata and files, but it cannot read the bucket contents or list saved photos.
 
-## Frame kustom
+## Custom frames
 
-Unggah frame PNG dengan lubang foto transparan. Setelah diunggah, seret tiga kotak foto untuk memindahkan posisinya dan tarik handle di pojok kanan bawah untuk mengubah ukuran. Frame maksimal 10 MB dan 4096 × 4096 piksel. Frame yang dipilih berlaku untuk sesi di browser tersebut; unggah kembali setelah halaman dimuat ulang.
+Upload a PNG frame with transparent photo openings. Drag the three photo areas to move them, or drag the handle in each lower-right corner to resize them. Frames must be no larger than 10 MB or 4096 × 4096 pixels. A selected frame is kept for the current browser session; upload it again after reloading the page.
 
-## Catatan akses
+## Access notes
 
-Skema memberi akses insert anonim agar photobooth publik dapat menyimpan foto tanpa login. Bucket membatasi unggahan ke PNG maksimal 25 MB dan kebijakan RLS membatasi lokasi file serta operasi yang diizinkan. Untuk penggunaan publik skala besar, tambahkan autentikasi atau endpoint server dengan rate limit sebelum membuka aplikasi ke internet.
+The schema allows anonymous inserts so the public photobooth can save photos without sign-in. The bucket accepts PNG uploads up to 25 MB, and row-level security (RLS) restricts file paths and allowed operations. For large-scale public use, add authentication or a rate-limited server endpoint before exposing the app to the internet.

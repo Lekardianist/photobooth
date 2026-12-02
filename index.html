@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7ff">
-  <title>Ruang Foto — Photo Booth</title>
+  <title>FlashFable — Photo Booth</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -521,7 +521,7 @@
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg>
         </div>
-        <span>ruang foto</span>
+        <span>FlashFable</span>
       </div>
       <div class="header-note"><span>●</span> Small moments, big memories</div>
     </header>
@@ -605,7 +605,7 @@
           <div class="strip-stage">
             <div id="frameStage" aria-label="Photo strip preview">
               <div id="framePhotoLayers"></div>
-              <div class="default-caption" id="defaultCaption">RUANG FOTO · <span id="stripDate"></span></div>
+              <div class="default-caption" id="defaultCaption">FLASHFABLE · <span id="stripDate"></span></div>
               <img id="frameOverlay" alt="" hidden>
             </div>
           </div>
@@ -1091,7 +1091,7 @@
         context.textAlign = "center";
         const date = new Intl.DateTimeFormat("en-US", { day: "2-digit", month: "short", year: "numeric" })
           .format(new Date()).toUpperCase();
-        context.fillText(`RUANG FOTO  ·  ${date}`, canvas.width / 2, canvas.height - 19);
+        context.fillText(`FLASHFABLE  ·  ${date}`, canvas.width / 2, canvas.height - 19);
       }
       return new Promise((resolve, reject) => {
         canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Couldn't create the photo strip image.")), "image/png");
@@ -1099,7 +1099,7 @@
     }
 
     function getSupabaseClient() {
-      const config = window.RUANG_FOTO_SUPABASE;
+      const config = window.FLASHFABLE_SUPABASE;
       if (!window.supabase || !window.supabase.createClient) {
         throw new Error("The Supabase library couldn't load. Check your internet connection and reload the page.");
       }
@@ -1209,7 +1209,7 @@
         const url = URL.createObjectURL(lastStripBlob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `ruang-foto-${new Date().toISOString().slice(0, 10)}.png`;
+        link.download = `flashfable-${new Date().toISOString().slice(0, 10)}.png`;
         document.body.appendChild(link);
         link.click();
         link.remove();
